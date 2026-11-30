@@ -2028,7 +2028,16 @@ namespace AForge
                 littleEndianData: LittleEndian).Bytes;
         }
 
-        public Bitmap GetImageRGBA(bool LittleEndian = true, bool normalized = false)
+        // Keep the original one-parameter member as a real overload. Optional
+        // parameters do not preserve the CLR signature, so replacing
+        // GetImageRGBA(bool) with GetImageRGBA(bool, bool) breaks already-built
+        // BioGTK/BioLib assemblies at runtime with MissingMethodException.
+        public Bitmap GetImageRGBA(bool LittleEndian = true)
+        {
+            return GetImageRGBA(LittleEndian, false);
+        }
+
+        public Bitmap GetImageRGBA(bool LittleEndian, bool normalized)
         {
             Bitmap bm = Bitmap.GetBitmapRGBA(
                 this.SizeX,
